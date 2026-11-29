@@ -5,7 +5,10 @@ branch: `main`. Keep this file under 120 lines; detail belongs in task files.
 
 ## Current focus
 
-M23: Docs and landing page refresh for Alfred workflow status (#47 closed, #139 follow-ups).
+M24: Path to a stable 3.0, then maintenance. Blast is an embeddable library
+for launcher-shaped hosts, not a launcher product (reaffirms 0009). After 3.0,
+work is upkeep: `@raycast/api` upgrades, a periodic sweep, upstream bug
+reports, and fixes. New scope needs a decision-log entry first.
 
 ## Milestones
 
@@ -43,14 +46,22 @@ M23: Docs and landing page refresh for Alfred workflow status (#47 closed, #139 
 - [x] 0214 Update docs, README, and landing page for Alfred workflow status
 - [x] 0215 Parody landing page at /slop/ with a navbar link
 
+### M24 — Stable 3.0, then maintenance
+
+- [x] 0216 Maintenance focus: scope, good-citizen policy, lighter workflow
+- [ ] 0217 Sweep triage: every failure classified; upstream-bug candidates listed
+- [ ] 0218 Release `3.0.0`: freeze criteria, release notes, maintenance routine
+
 ## Later (not scheduled)
 
 - Browser sweep: numeric placeholders for number-typed arguments (convert-px-to-vw-vh).
 - Browser: `sf-symbols-search` times out parsing its 1.1 MB asset.
 - Sweep: upstream 401/403/502 with placeholder preferences is a Blast failure, not needs-credentials.
 - Browser: `uk-bank-holidays` decodes brotli with `zlib`, missing in almostnode.
+- Alfred follow-ups (#139): pick up only when a real workflow needs one.
+- omacast embedder (#92): only if its maintainers want it.
 
-Out of scope (0009): MyGo, TUI launcher features.
+Out of scope (0009): MyGo, TUI launcher features, a standalone desktop launcher.
 
 ## Decision log
 
@@ -83,3 +94,4 @@ One line per decision; link a record only when it exists.
 - 2026-11-26: Embedder protocol 2 replaces 1: full view, then generic set/delete/splice patches with strict revisions; scenes on request (`0020`).
 - 2026-11-27: `3.0.0-alpha.10` published; npm `latest` now tracks v3 on every package, including `cli` and `runtime`.
 - 2026-11-27: Alfred workflows run first-class in Blast via `@blastlauncher/alfred` as a dedicated protocol-v1 runtime child (`0021`).
+- 2026-11-29: Maintenance-first: stable 3.0, then upkeep only; no launcher product; build extensions from open source, never Raycast's store APIs.
