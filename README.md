@@ -86,6 +86,21 @@ covered. Remaining gaps are tracked in
 > merges that touch packages or release inputs. Reference clients: browser
 > demo, TUI, Go and Python embedders, AppKit launcher, and web launcher.
 
+## Relationship to Raycast and Alfred
+
+Blast exists because of the work Raycast, Alfred, and their extension authors
+put into those ecosystems, and it tries to be a good neighbour:
+
+- Blast is independent and not affiliated with or endorsed by Raycast or
+  Alfred. Their names here describe compatibility, not a product.
+- Raycast extensions are built from their open source in
+  [`raycast/extensions`](https://github.com/raycast/extensions). Blast does not
+  call Raycast's store APIs or servers. Alfred workflows are files you supply.
+- Blast does not proxy or resell either company's services. `AI.ask` uses a
+  model provider the extension or embedder supplies.
+- A bug that also affects Raycast or Alfred users is reported upstream to the
+  extension, with a fix when we have one. Incompatibilities are fixed in Blast.
+
 ## Packages
 
 | Package                          | Role                                                   |
@@ -120,7 +135,9 @@ See [architecture](./docs/architecture.md),
 Blast v1 was an Electron launcher (`@blastlauncher/cli`, `runtime`, `api`,
 `renderer`, `utils` 1.x; last release
 [v0.0.14](https://github.com/BlastLauncher/blast/releases/tag/v0.0.14)).
-V3 is a from-scratch rewrite and an ongoing personal experiment.
+V3 is a from-scratch rewrite. It is maintained as a small library: after
+`3.0.0`, work is upkeep (API upgrades, the sweep, and fixes); see
+[PLAN.md](./PLAN.md).
 
 ## License
 

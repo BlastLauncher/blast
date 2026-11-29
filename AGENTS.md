@@ -6,12 +6,11 @@ Every agent (any vendor, any model) follows it. Keep it short; it is enforced by
 
 ## Mission
 
-Blast is a small, open, portable host that runs Raycast-compatible extensions
-outside Raycast. The launcher UI is only one client; the core is a headless
-runtime that loads an extension command, renders its React tree into a
-serializable scene, routes user events back, and brokers privileged host
+Blast is a small, open, embeddable engine (a library, not a launcher product)
+that runs Raycast extensions and Alfred workflows in launcher-shaped hosts:
+loading commands, rendering serializable scenes, routing events, brokering host
 operations. Compatibility is measured against the latest `@raycast/api`, never
-claimed.
+claimed. Maintenance-first; see README "Relationship to Raycast and Alfred".
 
 ## Start here (every session)
 
@@ -47,7 +46,6 @@ claimed.
 ## Layout
 
 ```
-AGENTS.md        workflow (this file)
 PLAN.md          milestones, current focus, decision log (short)
 tasks/           one file per open task; deleted when done
 docs/            architecture, capabilities, CLI, TUI, rare decisions/
@@ -142,6 +140,8 @@ Loop per task (the primary checkout stays on `main` throughout):
    switching it and removes the task worktree. `bun run tasks:clean` lists
    leftover worktrees and branches; `--apply` removes them when no child runs.
 
+Small changes (docs, dependency or API bumps, fixes < ~100 lines) may skip the
+worker: the orchestrator implements, a reviewer on another model checks it.
 Independent tasks run in parallel on their own task branches; land one at a
 time. Regenerate conflicting `compat/` files and `bun.lock` (`bun install`),
 never hand-merge. UI tasks get before/after screenshots in the PR body.
