@@ -1,8 +1,8 @@
 {
   "package": "@raycast/api",
-  "version": "2.14.0",
+  "version": "2.14.1",
   "license": "MIT",
-  "tarball": "https://registry.npmjs.org/@raycast/api/-/api-2.14.0.tgz",
-  "integrity": "sha512-Zh6m2trmbg4fk/oBeVGNIr8XRu8IlIkL7EXyZAlFckCOC6YGmrU6kW1Dznfpn1cGs3g+AUe0wozAZd97zR16OA==",
+  "tarball": "https://registry.npmjs.org/@raycast/api/-/api-2.14.1.tgz",
+  "integrity": "sha512-kkEea03EUbSxfsvUaEDIya0W948T8riOZqokGm7UfhrxLrp7YNi+cmuQzSLnxWkhiGZFMhsdNYycAOhpXBifbg==",
   "sha256": "19bb8d5b28a0d0a859cc438cb09e8ac184a030da08fbf0479344d513e685193b"
 }

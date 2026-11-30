@@ -1,6 +1,6 @@
 # Raycast API coverage
 
-Denominator: the `@raycast/api@2.14.0` declarations. Evidence:
+Denominator: the `@raycast/api@2.14.1` declarations. Evidence:
 `// @covers` tags in `packages/**/*.test.ts(x)`. A parent is not implied covered
 by its children. Partial support is reported separately from covered.
 Proven aliases inherit descendant evidence from their targets (`via` in JSON).
