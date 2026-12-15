@@ -23,6 +23,7 @@ export const OAuth = api("OAuth");
 export const PopToRootType = api("PopToRootType");
 export const Toast = api("Toast");
 export const Tool = api("Tool");
+export const Widget = api("Widget");
 export const WindowManagement = api("WindowManagement");
 export const captureException = api("captureException");
 export const captureMemorySnapshot = api("captureMemorySnapshot");

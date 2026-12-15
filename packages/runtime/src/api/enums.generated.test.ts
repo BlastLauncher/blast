@@ -39,7 +39,6 @@ const at = (object: unknown, path: string) =>
 // @covers AI.Model.Mistral_Large
 // @covers AI.Model.Mistral_Medium
 // @covers AI.Model.Mistral_Small
-// @covers AI.Model.Mistral_Codestral
 // @covers AI.Model.Google_Gemini_4_Carbon
 // @covers AI.Model.Google_Gemini_4_Argon
 // @covers AI.Model.Google_Gemini_4_Hydrogen
@@ -52,6 +51,7 @@ const at = (object: unknown, path: string) =>
 // @covers AI.Model.Vercel_GLM-5.2
 // @covers AI.Model.Vercel_GLM-5.3
 // @covers AI.Model.Vercel_GLM-5.3_Flash
+// @covers AI.Model.Vercel_GLM-5.4
 // @covers AI.Model.Vercel_Kimi_K2.7_Code
 // @covers AI.Model.Vercel_Kimi_K3
 // @covers AI.Model.Vercel_Kimi_K3.1_Pro
@@ -65,6 +65,7 @@ const at = (object: unknown, path: string) =>
 // @covers AI.Model.Anthropic_Claude_Haiku_4.5
 // @covers AI.Model.Anthropic_Claude_Fable_5.1
 // @covers AI.Model.Mistral_Nemo
+// @covers AI.Model.Mistral_Codestral
 // @covers AI.Model.Google_Gemini_3.7_Flash
 // @covers AI.Model.Vercel_Inkling_Small
 // @covers AI.Model.OpenAI_GPT-5.3_Codex
@@ -719,6 +720,8 @@ test("every declared enum is generated with its declared members", () => {
     "OAuth.RedirectMethod",
     "PopToRootType",
     "ToastStyle_2",
+    "WidgetGaugesVariant",
+    "WidgetListLayout",
     "WindowManagement.DesktopType",
   ];
   expect(Object.keys(expected).toSorted()).toEqual(paths);

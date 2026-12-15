@@ -573,7 +573,6 @@ export declare namespace AI {
         Mistral_Large = "mistral-mistral-large-latest",
         Mistral_Medium = "mistral-mistral-medium-latest",
         Mistral_Small = "mistral-mistral-small-latest",
-        Mistral_Codestral = "mistral-codestral-latest",
         Google_Gemini_4_Carbon = "google-gemini-4-carbon",
         Google_Gemini_4_Argon = "google-gemini-4-argon",
         Google_Gemini_4_Hydrogen = "google-gemini-4-hydrogen",
@@ -586,6 +585,7 @@ export declare namespace AI {
         "Vercel_GLM-5.2" = "gateway-zai/glm-5.2",
         "Vercel_GLM-5.3" = "gateway-zai/glm-5.3",
         "Vercel_GLM-5.3_Flash" = "gateway-zai/glm-5.3-flash",
+        "Vercel_GLM-5.4" = "gateway-zai/glm-5.4",
         "Vercel_Kimi_K2.7_Code" = "gateway-moonshotai/kimi-k2.7-code",
         Vercel_Kimi_K3 = "gateway-moonshotai/kimi-k3",
         "Vercel_Kimi_K3.1_Pro" = "gateway-moonshotai/kimi-k3.1-pro",
@@ -602,6 +602,8 @@ export declare namespace AI {
         "Anthropic_Claude_Fable_5.1" = "anthropic-claude-fable-5-1",
         /** @deprecated Use `AI.Model["Mistral_Small"]` instead */
         Mistral_Nemo = "mistral-open-mistral-nemo",
+        /** @deprecated Use `AI.Model["Mistral_Large"]` instead */
+        Mistral_Codestral = "mistral-codestral-latest",
         /** @deprecated Use `AI.Model["Google_Gemini_3.8_Flash"]` instead */
         "Google_Gemini_3.7_Flash" = "google-gemini-3.7-flash",
         /** @deprecated Use `AI.Model["Vercel_Inkling"]` instead */
@@ -1261,6 +1263,42 @@ export declare function captureException(exception: unknown): void;
  * @param label - A descriptive name for this checkpoint, such as "After parsing response".
  */
 export declare function captureMemorySnapshot(label: string): void;
+
+/**
+ * One chart of a charts widget: a line of text above a line through its points, from its lowest to its highest unless
+ * given a `min` or `max`.
+ */
+declare type ChartsItemProps = {
+    /** What the chart shows, at the start of its line of text. Truncates first when the card is narrow. */
+    title: string;
+    /** Texts or icons at the end of the line of text, in order, such as a price and its change. */
+    accessories?: WidgetAccessory[];
+    /** The line's color. Without one it takes the secondary text color; the host never infers one from the text. */
+    color?: Color.ColorLike;
+    /**
+     * The values, joined left to right by straight lines: numbers, evenly spaced, or {@link Widget.Charts.Point}s, readings placed at their time, so a burst of readings takes only its share of the width and a quiet stretch keeps its own.
+     *
+     * A `null`, as a number or a point's value, is a gap, breaking the line until the next reading, such as while a sensor was offline. NaN and Infinity are left out instead, joining the points around them, with a warning in development. With fewer than two readings there's no line, so the chart shows its text alone, such as before there's any history.
+     *
+     * Past 120, only the last 120 numbers are drawn, the latest in a time series, with a warning in development. Points are thinned out across their time instead, each stretch keeping its lowest and highest reading and its gaps, and the first and last kept.
+     */
+    points: (number | null)[] | WidgetChartsPoint[];
+    /** With {@link Widget.Charts.Point}s, the time at the chart's left edge: a `Date`, or a timestamp in milliseconds since the Unix epoch, such as midnight for a chart of today or an hour ago for the last hour. Without one it's the first point's. Points before it are left out, and the line comes in from the edge. Unless it's before `end`, both are left out, with a warning in development. With plain numbers it's left out, with a warning in development. */
+    start?: Date | number;
+    /** With {@link Widget.Charts.Point}s, the time at the chart's right edge: a `Date`, or a timestamp in milliseconds since the Unix epoch, such as `Date.now()`, so readings that stopped coming show as a gap, or the end of today, so the line stops where the day has got to. Without one it's the last point's. Points after it are left out, and the line runs out to the edge. With plain numbers it's left out, with a warning in development. */
+    end?: Date | number;
+    /** The value at the bottom of the chart, such as `0` for a percentage or a latency, so a small value draws a low line. Without one it's the lowest point's. Points below it are drawn at the bottom, with a warning in development. Unless it's below `max`, both are left out, with a warning in development. */
+    min?: number;
+    /** The value at the top of the chart, such as `100` for a percentage. Without one it's the highest point's. Points above it are drawn at the top, with a warning in development. */
+    max?: number;
+    /** A faint dashed line across the chart at this value, such as a goal, a limit or yesterday's close. Without a `min` or `max`, the chart's range stretches to include it, so it's always shown. Outside them, it's left out, with a warning in development. Say what it is in an accessory, such as `"goal 8,000"`. */
+    referenceLine?: number;
+} & WidgetItemActionsProps;
+
+declare interface ChartsProps extends WidgetProps {
+    /** Up to twelve {@link Widget.Charts.Item}s, from one per page on the narrowest cards to four at full width. A card pages through at most four pages, so narrower cards leave the last ones out: put the most important first. Past twelve, the rest are left out, with a warning in development. Without any, the card shows its {@link Widget.EmptyState}, or the widget's name if it has none. */
+    children?: ReactNode;
+}
 
 /**
  * See {@link Form.Checkbox}
@@ -2805,6 +2843,18 @@ declare interface DropdownSectionProps_2 {
  */
 export declare type DynamicColor = Color.Dynamic;
 
+/**
+ * What a card shows when it has nothing else to, such as when it's empty, signed out, can't load or a timer isn't
+ * running, like a {@link List.EmptyView}. Every template takes one but {@link Widget.Status}, whose title and subtitle
+ * are its content.
+ */
+declare type EmptyStateProps = {
+    /** The card's main line, such as `"No issues assigned"` or `"Signed out"`. */
+    title: string;
+    /** Supporting text under the title, such as what to do about it. */
+    subtitle?: string;
+};
+
 declare const EmptyView: FunctionComponent<EmptyViewProps>;
 
 declare interface EmptyViewProps extends ActionsInterface {
@@ -2829,6 +2879,7 @@ declare interface EmptyViewProps extends ActionsInterface {
 declare interface EntryPointTypes {
     command: unknown;
     tool: unknown;
+    widget: unknown;
 }
 
 /**
@@ -4918,6 +4969,35 @@ declare interface FormValues_2 {
      * The form value of a given item.
      */
     [item: string]: any;
+}
+
+/**
+ * One gauge of a gauges widget: a fraction from 0 to 1, drawn as a ring or dial.
+ */
+declare type GaugesItemProps = {
+    /** Names the gauge, always on the card unless its icon stands in for it: beside a ring without an icon, under a dial, or in the tooltip of a ring with one and a reading or subtitle beside it. */
+    title: string;
+    /** Secondary text, such as the time remaining: beside a ring with an icon, otherwise in the tooltip. */
+    subtitle?: string;
+    /** The reading as shown, such as `"18% used"`, `"62°C"` or `"58 / 100"`; the fraction as a rounded percentage by default. Under a dial's arc there's room for about five characters, such as `71°C` or `~50G`: put longer detail in the subtitle, which a dial shows on hover. */
+    value?: string;
+    /** How full the gauge is, a fraction from 0 to 1. Omit it when a reading is unavailable. One past 0 or 1 is drawn at that end, with a warning in development. */
+    fraction?: number;
+    /** Drawn inside a ring. Color it with the image's `tintColor`. Dials don't show it. */
+    icon?: Image.ImageLike;
+    /** The gauge's color, the primary text color by default. The host never infers one from the fraction, so a widget colors a warning itself. */
+    color?: Color.ColorLike;
+    /** Whether the reading is out of date, such as the last one kept after a refresh failed. The gauge and its reading fade; say how old it is in `tooltip`. */
+    isStale?: boolean;
+    /** Shown when the ring or dial is hovered, such as how old a stale reading is, after the title or subtitle the card leaves out. */
+    tooltip?: string;
+} & WidgetItemActionsProps;
+
+declare interface GaugesProps extends WidgetProps {
+    /** How every gauge on the card is drawn: `ring`, the default, or `dial`. Takes a {@link Widget.Gauges.Variant} or its value. */
+    variant?: `${WidgetGaugesVariant}`;
+    /** Up to twelve {@link Widget.Gauges.Item}s, from one per page on the narrowest cards to four from two-thirds width. A card pages through at most four pages, so narrower cards leave the last ones out: put the most important first. Past twelve, the rest are left out, with a warning in development. Without any, the card shows its {@link Widget.EmptyState}, or the widget's name if it has none. */
+    children?: ReactNode;
 }
 
 /**
@@ -7152,6 +7232,13 @@ declare interface LabelProps {
      isShowingDetail?: boolean;
  }
 
+ declare interface ListProps_3 extends WidgetProps {
+     /** How items are laid out: `tiles`, the default, or `rows`. Takes a {@link Widget.List.Layout} or its value. */
+     layout?: `${WidgetListLayout}`;
+     /** Up to twelve {@link Widget.List.Item}s. A card pages through at most four pages, so narrow `tiles` cards leave the last ones out: put the most important first. Past twelve, the rest are left out, with a warning in development. Without any, the card shows its {@link Widget.EmptyState}, or the widget's name if it has none. */
+     children?: ReactNode;
+ }
+
  /**
   * @deprecated Use {@link List.Section} instead.
   */
@@ -7307,6 +7394,36 @@ declare interface LabelProps {
       * The description of the MCP server.
       */
      description?: string;
+ }
+
+ declare interface MediaProps extends WidgetProps {
+     /** Playback state sampled at `observedAt`. Update these values together when the player changes. Omit when nothing is playing, and the card shows its {@link Widget.EmptyState}, or the widget's name if it has none. */
+     media?: {
+         title: string;
+         artist?: string;
+         artwork?: Image.ImageLike;
+         /** Total duration in seconds. Omit for live streams or unknown duration. Must be finite and nonnegative. */
+         duration?: number;
+         /** Position in seconds at `observedAt`. Must be finite and nonnegative. Display is clamped to duration when known. */
+         position: number;
+         /** Sample time in milliseconds since the Unix epoch, such as `Date.now()`. Must be finite. */
+         observedAt: number;
+         /** Last reported playback state. The host advances progress between samples only while the widget is live. */
+         isPlaying: boolean;
+         /** The app playing it, shown in the card's corner. The corner only ever shows the app, never the widget's own icon, so it stays empty without one and while nothing is playing. */
+         appIcon?: Image.ImageLike;
+     };
+     /** A {@link Widget.EmptyState} for when nothing is playing. */
+     children?: ReactNode;
+     /**
+      * Enables the Play/Pause action during a live run. Update `media` after changing the player;
+      * the host does not change playback state optimistically. Unavailable on cached snapshots.
+      */
+     onTogglePlayback?: () => void | Promise<void>;
+     /** Adds Skip Forward to the action panel. There is currently no inline skip button. */
+     onNext?: () => void | Promise<void>;
+     /** Adds Skip Back to the action panel. There is currently no inline skip button. */
+     onPrevious?: () => void | Promise<void>;
  }
 
  /**
@@ -8855,6 +8972,36 @@ declare interface LabelProps {
      headers?: Record<string, string>;
  }
 
+ /**
+  * One metric of a stats widget: its value, named by its title, with an optional ring.
+  */
+ declare type StatsItemProps = {
+     /** Names the metric, under its value. */
+     title: string;
+     /** The metric as shown, such as `"426,651"` or `"62%"`. */
+     value: string;
+     /** A fraction from 0 to 1, drawn as a ring beside the metrics, with a dot in the ring's color after the value when the card shows several. Omit for no ring. One past 0 or 1 is drawn at that end, with a warning in development. */
+     fraction?: number;
+     /** The ring's color. Without one, rings take red, green, blue and purple from the outermost ring on the page in. */
+     color?: Color.ColorLike;
+     /** Whether the value is out of date, such as the last one kept after a refresh failed. A clock follows it; say how old it is in `tooltip`. */
+     isStale?: boolean;
+     /** Shown when the value is hovered, such as how old a stale value is. */
+     tooltip?: string;
+ } & WidgetItemActionsProps;
+
+ declare interface StatsProps extends WidgetProps {
+     /** Up to twelve {@link Widget.Stats.Item}s, from one per page on the narrowest cards to four at full width. A card pages through at most four pages, so narrower cards leave the last ones out: put the most important first. Past twelve, the rest are left out, with a warning in development. Without any, the card shows its {@link Widget.EmptyState}, or the widget's name if it has none. */
+     children?: ReactNode;
+ }
+
+ declare interface StatusProps extends WidgetProps {
+     /** The status, such as `"All systems operational"`. */
+     title: string;
+     /** Supporting text under it, such as when it was last checked. */
+     subtitle?: string;
+ }
+
  declare interface StdioMCPServer extends MCPServer {
      /**
       * The transport type of the MCP server.
@@ -9187,6 +9334,25 @@ declare interface LabelProps {
  }
 
  declare type TextFieldRef = FormItemRef;
+
+ declare interface TimerProps extends WidgetProps {
+     /** What's being timed, beside the time. */
+     title: string;
+     /** Supporting text under the title, such as what the time is for. */
+     subtitle?: string;
+     /** When the timer reaches zero. It counts down to it, and stays at zero after it. */
+     endsAt?: Date | number;
+     /** When the timer started, to count up from it instead, like a stopwatch, when there's no `endsAt`. */
+     startedAt?: Date | number;
+     /** The countdown's full length in milliseconds, which draws a bar filling up to `endsAt`. Without it there's no bar. */
+     duration?: number;
+     /** Stops the time as it was at this instant, such as while paused. Clear it, and move `endsAt` or `startedAt` on, to resume. */
+     pausedAt?: Date | number;
+     /** The bar's color, the primary text color by default, such as to show it's paused. Without a bar, as for a stopwatch, it colors the time instead. */
+     color?: Color.ColorLike;
+     /** A {@link Widget.EmptyState} for when there's neither `endsAt` nor `startedAt`, such as before the timer starts. */
+     children?: ReactNode;
+ }
 
  /**
   * A Toast with a certain style, title, and message.
@@ -9609,6 +9775,202 @@ declare interface LabelProps {
 
  /** @deprecated Use `useAI` from `@raycast/utils` */
  export declare const useUnstableAI: () => undefined;
+
+ /**
+  * Root-search widgets declared in the manifest’s `widgets` array.
+  *
+  * Raycast keeps visible widgets running and refreshes hidden widgets at their manifest interval.
+  * Subscribe in React effects and return cleanup functions; do not depend on component state surviving
+  * between runs. Hidden workers stop after a short grace period or after their background refresh settles;
+  * the last complete display remains visible while new data loads.
+  * `environment.launchType` is always `LaunchType.Background`.
+  * Feedback and setup dialogs require an explicit widget action.
+  * Interactive OAuth requires an explicit widget action; automatic refreshes must reuse existing credentials.
+  * Raycast owns card size and layout: pick the template that fits the content. Arbitrary layouts are unsupported.
+  */
+ export declare namespace Widget {
+     /** Props shared by every widget template. */
+     export type Props = WidgetProps;
+     /** Text that can be given a color, such as a list item's subtitle or an accessory's text. */
+     export type Text = WidgetText;
+     /** Text, an icon, or both at the end of a list item or chart, like a `List.Item.Accessory`. */
+     export type Accessory = WidgetAccessory;
+     /**
+      * What a card shows when it has nothing else to: its items are empty, nothing is playing, or a timer isn't running.
+      * Every template takes one but {@link Widget.Status}. Give it as one of the card's children, as `List.EmptyView` is
+      * given to a `List`, and change its text for a signed-out or error state rather than switching to another template.
+      * Without one, the card shows the widget's name with "Nothing here yet".
+      */
+     const EmptyState: FunctionComponent<EmptyStateProps>;
+     export namespace EmptyState {
+         export type Props = EmptyStateProps;
+     }
+     /** Small line charts side by side, each under a line of text with its title and accessories, and each with optional actions of its own. */
+     const Charts: FunctionComponent<ChartsProps> & {
+         /** One chart of the card, with optional actions scoped to its stable identity. */
+         Item: FunctionComponent<ChartsItemProps>;
+     };
+     export namespace Charts {
+         export type Props = ChartsProps;
+         /** A reading at its time, for a chart that places its points by time. */
+         export type Point = WidgetChartsPoint;
+         export namespace Item {
+             export type Props = ChartsItemProps;
+         }
+     }
+     /** Fractions from 0 to 1 drawn as rings or dials, such as battery levels or usage, each with optional actions of its own. */
+     const Gauges: FunctionComponent<GaugesProps> & {
+         /** One gauge of the card, with optional actions scoped to its stable identity. */
+         Item: FunctionComponent<GaugesItemProps>;
+         /** How the card's gauges are drawn. */
+         Variant: typeof WidgetGaugesVariant;
+     };
+     export namespace Gauges {
+         export type Props = GaugesProps;
+         export type Variant = WidgetGaugesVariant;
+         export namespace Item {
+             export type Props = GaugesItemProps;
+         }
+     }
+     /** Up to twelve items laid out as tiles or rows, each with optional actions of its own. */
+     const List: FunctionComponent<ListProps_3> & {
+         /** An item in a widget list, with optional actions scoped to its stable identity. */
+         Item: FunctionComponent<WidgetListItemProps>;
+         /** How the list's items are laid out. */
+         Layout: typeof WidgetListLayout;
+     };
+     export namespace List {
+         export type Props = ListProps_3;
+         export type Layout = WidgetListLayout;
+         export namespace Item {
+             export type Props = WidgetListItemProps;
+         }
+     }
+     /** Timestamped playback state with Play/Pause in the action panel. */
+     const Media: FunctionComponent<MediaProps>;
+     export namespace Media {
+         export type Props = MediaProps;
+     }
+     /** Metrics, each a value with a title and an optional ring, and optional actions of its own. */
+     const Stats: FunctionComponent<StatsProps> & {
+         /** One metric of the card, with optional actions scoped to its stable identity. */
+         Item: FunctionComponent<StatsItemProps>;
+     };
+     export namespace Stats {
+         export type Props = StatsProps;
+         export namespace Item {
+             export type Props = StatsItemProps;
+         }
+     }
+     /**
+      * A card whose content is a status, such as "All systems operational": its title, its subtitle under it, and its
+      * actions. For an empty, signed-out or error state of another template, give that template nothing to show and a
+      * {@link Widget.EmptyState} instead, so the card keeps its type as its data comes and goes.
+      */
+     const Status: FunctionComponent<StatusProps>;
+     export namespace Status {
+         export type Props = StatusProps;
+     }
+     /**
+      * A countdown to `endsAt`, or a stopwatch from `startedAt`, that Raycast advances every second while the card is
+      * shown, so the widget only updates it when the timer itself changes, such as when it's paused. Set one of `endsAt`
+      * or `startedAt`, or neither while it isn't running, when the card shows its {@link Widget.EmptyState}, or the
+      * widget's name if it has none, and keeps its actions, such as to start it.
+      */
+     const Timer: FunctionComponent<TimerProps>;
+     export namespace Timer {
+         export type Props = TimerProps;
+     }
+ }
+
+ /**
+  * Text, an icon, or both at the end of a list item or chart, like a {@link List.Item.Accessory}.
+  */
+ declare type WidgetAccessory = {
+     /** The text, optionally colored with any {@link Color.ColorLike}. Defaults to the secondary text color. */
+     text?: WidgetText;
+     /** An icon shown in front of the text. Color it with the image's `tintColor`. */
+     icon?: Image.ImageLike;
+     /** Shown when the accessory is hovered. */
+     tooltip?: string;
+ };
+
+ /**
+  * A reading at its time, for a {@link Widget.Charts.Item} that places its points by time.
+  */
+ declare type WidgetChartsPoint = {
+     /** When the reading was taken: a `Date`, or a timestamp in milliseconds since the Unix epoch, such as `Date.now()`. */
+     time: Date | number;
+     /** The reading, or `null` for none at this time, such as while a sensor was offline, which breaks the line until the next reading. NaN and Infinity are left out instead, joining the points around them, with a warning in development. */
+     value: number | null;
+ };
+
+ declare enum WidgetGaugesVariant {
+     /** A ring, around the gauge's icon if it has one, with the reading beside it. With an icon, the subtitle follows the reading and the title is in the tooltip, unless there's neither a reading nor a subtitle, when the title shows beside it; without one, the title follows the reading and the subtitle is in the tooltip. */
+     Ring = "ring",
+     /** An arc of ticks over the reading, with the title below and the subtitle in its tooltip. Dials don't show icons. */
+     Dial = "dial"
+ }
+
+ /**
+  * An item's identity and its own actions, which every template's items take: a list item, chart, gauge or stat.
+  */
+ declare type WidgetItemActionsProps = {
+     /** Stable identity within this widget. Do not use the array index. */
+     id: string;
+     /** Its first action runs on clicking the item, and on Enter when it's the only item on the visible page. */
+     actions?: ReactNode;
+ } | {
+     /** Optional identity for a display-only item. */
+     id?: string;
+     actions?: never;
+ };
+
+ /**
+  * Content in a list widget, like a {@link List.Item}.
+  */
+ declare type WidgetListItemProps = {
+     title: string;
+     /** Secondary text for the title: above it in `tiles`, and after it in `rows`. */
+     subtitle?: WidgetText;
+     /** Texts or icons beside the subtitle in `tiles`, or at the end of the row in `rows`. */
+     accessories?: WidgetAccessory[];
+     /** Use the image's `tintColor` to color the icon. Like `List.Item`'s, it can take a tooltip, shown on hovering the icon: `{ value, tooltip }`. */
+     icon?: Image.ImageLike | {
+         value: Image.ImageLike | undefined | null;
+         tooltip: string;
+     };
+ } & WidgetItemActionsProps;
+
+ declare enum WidgetListLayout {
+     /** One item per column, from one at the narrowest width to four at full width, with its subtitle and accessories above its title. */
+     Tiles = "tiles",
+     /** One line per item in columns of three: one column up to third width, two from half width and three from three-quarters. */
+     Rows = "rows"
+ }
+
+ declare interface WidgetProps {
+     /**
+      * Whether data is still loading. This prop is required so snapshot completion is explicit.
+      * A snapshot run finishes on its first render with `isLoading={false}`; keep this true until data is ready.
+      */
+     isLoading: boolean;
+     /**
+      * An {@link ActionPanel} for the whole widget. Its first action is the primary action.
+      * Callback actions, including open/copy actions, are supported. Push and form actions are not.
+      * Call the OAuth API from an action to sign in using Raycast's authorization view.
+      * Use {@link launchCommand} for navigation; the target command must be enabled.
+      */
+     actions?: ReactNode;
+ }
+
+ /**
+  * Text in a widget, optionally in a {@link Color}.
+  */
+ declare type WidgetText = string | {
+     value: string;
+     color?: Color.ColorLike;
+ };
 
  export declare namespace WindowManagement {
      /**

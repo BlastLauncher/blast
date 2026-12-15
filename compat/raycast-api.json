@@ -1,36 +1,36 @@
 {
-  "version": "2.14.0",
+  "version": "2.16.2",
   "totals": {
     "all": {
-      "covered": 2490,
+      "covered": 2491,
       "partial": 0,
-      "missing": 0,
-      "total": 2490
+      "missing": 122,
+      "total": 2613
     },
     "nonDeprecated": {
       "covered": 1546,
       "partial": 0,
-      "missing": 0,
-      "total": 1546
+      "missing": 122,
+      "total": 1668
     },
     "deprecated": {
-      "covered": 944,
+      "covered": 945,
       "partial": 0,
       "missing": 0,
-      "total": 944
+      "total": 945
     },
     "kinds": {
       "namespace": {
         "covered": 9,
         "partial": 0,
-        "missing": 0,
-        "total": 9
+        "missing": 1,
+        "total": 10
       },
       "component": {
         "covered": 116,
         "partial": 0,
-        "missing": 0,
-        "total": 116
+        "missing": 12,
+        "total": 128
       },
       "function": {
         "covered": 50,
@@ -57,10 +57,10 @@
         "total": 13
       },
       "enum-member": {
-        "covered": 704,
+        "covered": 705,
         "partial": 0,
         "missing": 0,
-        "total": 704
+        "total": 705
       },
       "interface": {
         "covered": 64,
@@ -71,14 +71,14 @@
       "type": {
         "covered": 179,
         "partial": 0,
-        "missing": 0,
-        "total": 179
+        "missing": 16,
+        "total": 195
       },
       "property": {
         "covered": 1307,
         "partial": 0,
-        "missing": 0,
-        "total": 1307
+        "missing": 93,
+        "total": 1400
       },
       "method": {
         "covered": 24,
@@ -1451,6 +1451,14 @@
     },
     {
       "path": "AI.Model.Vercel_GLM-5.3_Flash",
+      "status": "covered",
+      "tests": [
+        "packages/runtime/src/api/enums.generated.test.ts"
+      ],
+      "weight": 0
+    },
+    {
+      "path": "AI.Model.Vercel_GLM-5.4",
       "status": "covered",
       "tests": [
         "packages/runtime/src/api/enums.generated.test.ts"
@@ -20742,6 +20750,738 @@
       ],
       "weight": 0,
       "via": "Action.Trash.Props"
+    },
+    {
+      "path": "Widget",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Accessory",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Accessory.icon",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Accessory.text",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Accessory.tooltip",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Item",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Item.Props",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Item.Props.accessories",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Item.Props.actions",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Item.Props.color",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Item.Props.end",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Item.Props.id",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Item.Props.max",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Item.Props.min",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Item.Props.points",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Item.Props.referenceLine",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Item.Props.start",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Item.Props.title",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Point",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Point.time",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Point.value",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Props",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Props.actions",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Props.children",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Charts.Props.isLoading",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.EmptyState",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.EmptyState.Props",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.EmptyState.Props.subtitle",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.EmptyState.Props.title",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Item",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Item.Props",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.actions",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.color",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.fraction",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.icon",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.id",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.isStale",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.subtitle",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.title",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.tooltip",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.value",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Props",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Props.actions",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Props.children",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Props.isLoading",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Props.variant",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Gauges.Variant",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.List",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.List.Item",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.List.Item.Props",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.List.Item.Props.accessories",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.List.Item.Props.actions",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.List.Item.Props.icon",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.List.Item.Props.icon.tooltip",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.List.Item.Props.icon.value",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.List.Item.Props.id",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.List.Item.Props.subtitle",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.List.Item.Props.title",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.List.Layout",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.List.Props",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.List.Props.actions",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.List.Props.children",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.List.Props.isLoading",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.List.Props.layout",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Media",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Media.Props",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Media.Props.actions",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Media.Props.children",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Media.Props.isLoading",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Media.Props.media",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Media.Props.media.appIcon",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Media.Props.media.artist",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Media.Props.media.artwork",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Media.Props.media.duration",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Media.Props.media.isPlaying",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Media.Props.media.observedAt",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Media.Props.media.position",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Media.Props.media.title",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Media.Props.onNext",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Media.Props.onPrevious",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Media.Props.onTogglePlayback",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Props",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Props.actions",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Props.isLoading",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Stats",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Stats.Item",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Stats.Item.Props",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Stats.Item.Props.actions",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Stats.Item.Props.color",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Stats.Item.Props.fraction",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Stats.Item.Props.id",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Stats.Item.Props.isStale",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Stats.Item.Props.title",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Stats.Item.Props.tooltip",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Stats.Item.Props.value",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Stats.Props",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Stats.Props.actions",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Stats.Props.children",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Stats.Props.isLoading",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Status",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Status.Props",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Status.Props.actions",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Status.Props.isLoading",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Status.Props.subtitle",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Status.Props.title",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Text",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Text.color",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Text.value",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Timer",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Timer.Props",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Timer.Props.actions",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Timer.Props.children",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Timer.Props.color",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Timer.Props.duration",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Timer.Props.endsAt",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Timer.Props.isLoading",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Timer.Props.pausedAt",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Timer.Props.startedAt",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Timer.Props.subtitle",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
+    },
+    {
+      "path": "Widget.Timer.Props.title",
+      "status": "missing",
+      "tests": [],
+      "weight": 0
     },
     {
       "path": "WindowManagement",

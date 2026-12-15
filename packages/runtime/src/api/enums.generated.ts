@@ -32,7 +32,6 @@ export const AI = {
     Mistral_Large: "mistral-mistral-large-latest",
     Mistral_Medium: "mistral-mistral-medium-latest",
     Mistral_Small: "mistral-mistral-small-latest",
-    Mistral_Codestral: "mistral-codestral-latest",
     Google_Gemini_4_Carbon: "google-gemini-4-carbon",
     Google_Gemini_4_Argon: "google-gemini-4-argon",
     Google_Gemini_4_Hydrogen: "google-gemini-4-hydrogen",
@@ -45,6 +44,7 @@ export const AI = {
     "Vercel_GLM-5.2": "gateway-zai/glm-5.2",
     "Vercel_GLM-5.3": "gateway-zai/glm-5.3",
     "Vercel_GLM-5.3_Flash": "gateway-zai/glm-5.3-flash",
+    "Vercel_GLM-5.4": "gateway-zai/glm-5.4",
     "Vercel_Kimi_K2.7_Code": "gateway-moonshotai/kimi-k2.7-code",
     Vercel_Kimi_K3: "gateway-moonshotai/kimi-k3",
     "Vercel_Kimi_K3.1_Pro": "gateway-moonshotai/kimi-k3.1-pro",
@@ -58,6 +58,7 @@ export const AI = {
     "Anthropic_Claude_Haiku_4.5": "anthropic-claude-4-5-haiku",
     "Anthropic_Claude_Fable_5.1": "anthropic-claude-fable-5-1",
     Mistral_Nemo: "mistral-open-mistral-nemo",
+    Mistral_Codestral: "mistral-codestral-latest",
     "Google_Gemini_3.7_Flash": "google-gemini-3.7-flash",
     Vercel_Inkling_Small: "gateway-thinkingmachines/inkling",
     "OpenAI_GPT-5.3_Codex": "openai-gpt-6-sol",
@@ -724,6 +725,8 @@ export const ToastStyle_2 = {
   Failure: "FAILURE",
   Animated: "ANIMATED",
 } as const;
+export const WidgetGaugesVariant = { Ring: "ring", Dial: "dial" } as const;
+export const WidgetListLayout = { Tiles: "tiles", Rows: "rows" } as const;
 export const WindowManagement = {
   DesktopType: { User: "User", FullScreen: "FullScreen" },
 } as const;

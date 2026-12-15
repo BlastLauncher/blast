@@ -1,6 +1,6 @@
 {
-  "version": "2.14.0",
-  "sha256": "19bb8d5b28a0d0a859cc438cb09e8ac184a030da08fbf0479344d513e685193b",
+  "version": "2.16.2",
+  "sha256": "825e8ce2b291141e55f718f04bac17074fe6dae46fbcc9e54b065d6f051a1d9a",
   "entries": [
     {
       "path": "AI",
@@ -436,7 +436,7 @@
     {
       "path": "AI.Model.Mistral_Codestral",
       "kind": "enum-member",
-      "deprecated": false
+      "deprecated": true
     },
     {
       "path": "AI.Model.Mistral_Large",
@@ -855,6 +855,11 @@
     },
     {
       "path": "AI.Model.Vercel_GLM-5.3_Flash",
+      "kind": "enum-member",
+      "deprecated": false
+    },
+    {
+      "path": "AI.Model.Vercel_GLM-5.4",
       "kind": "enum-member",
       "deprecated": false
     },
@@ -12210,6 +12215,634 @@
       "path": "TrashActionProps.title",
       "kind": "property",
       "deprecated": true
+    },
+    {
+      "path": "Widget",
+      "kind": "namespace",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Accessory",
+      "kind": "type",
+      "deprecated": false,
+      "aliasTarget": "WidgetAccessory"
+    },
+    {
+      "path": "Widget.Accessory.icon",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Accessory.text",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Accessory.tooltip",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts",
+      "kind": "component",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts.Item",
+      "kind": "component",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts.Item.Props",
+      "kind": "type",
+      "deprecated": false,
+      "aliasTarget": "ChartsItemProps"
+    },
+    {
+      "path": "Widget.Charts.Item.Props.accessories",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts.Item.Props.actions",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts.Item.Props.color",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts.Item.Props.end",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts.Item.Props.id",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts.Item.Props.max",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts.Item.Props.min",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts.Item.Props.points",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts.Item.Props.referenceLine",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts.Item.Props.start",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts.Item.Props.title",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts.Point",
+      "kind": "type",
+      "deprecated": false,
+      "aliasTarget": "WidgetChartsPoint"
+    },
+    {
+      "path": "Widget.Charts.Point.time",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts.Point.value",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts.Props",
+      "kind": "type",
+      "deprecated": false,
+      "aliasTarget": "ChartsProps"
+    },
+    {
+      "path": "Widget.Charts.Props.actions",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts.Props.children",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Charts.Props.isLoading",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.EmptyState",
+      "kind": "component",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.EmptyState.Props",
+      "kind": "type",
+      "deprecated": false,
+      "aliasTarget": "EmptyStateProps"
+    },
+    {
+      "path": "Widget.EmptyState.Props.subtitle",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.EmptyState.Props.title",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Gauges",
+      "kind": "component",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Gauges.Item",
+      "kind": "component",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Gauges.Item.Props",
+      "kind": "type",
+      "deprecated": false,
+      "aliasTarget": "GaugesItemProps"
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.actions",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.color",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.fraction",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.icon",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.id",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.isStale",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.subtitle",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.title",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.tooltip",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Gauges.Item.Props.value",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Gauges.Props",
+      "kind": "type",
+      "deprecated": false,
+      "aliasTarget": "GaugesProps"
+    },
+    {
+      "path": "Widget.Gauges.Props.actions",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Gauges.Props.children",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Gauges.Props.isLoading",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Gauges.Props.variant",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Gauges.Variant",
+      "kind": "property",
+      "deprecated": false,
+      "aliasTarget": "WidgetGaugesVariant"
+    },
+    {
+      "path": "Widget.List",
+      "kind": "component",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.List.Item",
+      "kind": "component",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.List.Item.Props",
+      "kind": "type",
+      "deprecated": false,
+      "aliasTarget": "WidgetListItemProps"
+    },
+    {
+      "path": "Widget.List.Item.Props.accessories",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.List.Item.Props.actions",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.List.Item.Props.icon",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.List.Item.Props.icon.tooltip",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.List.Item.Props.icon.value",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.List.Item.Props.id",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.List.Item.Props.subtitle",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.List.Item.Props.title",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.List.Layout",
+      "kind": "property",
+      "deprecated": false,
+      "aliasTarget": "WidgetListLayout"
+    },
+    {
+      "path": "Widget.List.Props",
+      "kind": "type",
+      "deprecated": false,
+      "aliasTarget": "ListProps_3"
+    },
+    {
+      "path": "Widget.List.Props.actions",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.List.Props.children",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.List.Props.isLoading",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.List.Props.layout",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Media",
+      "kind": "component",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Media.Props",
+      "kind": "type",
+      "deprecated": false,
+      "aliasTarget": "MediaProps"
+    },
+    {
+      "path": "Widget.Media.Props.actions",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Media.Props.children",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Media.Props.isLoading",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Media.Props.media",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Media.Props.media.appIcon",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Media.Props.media.artist",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Media.Props.media.artwork",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Media.Props.media.duration",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Media.Props.media.isPlaying",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Media.Props.media.observedAt",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Media.Props.media.position",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Media.Props.media.title",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Media.Props.onNext",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Media.Props.onPrevious",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Media.Props.onTogglePlayback",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Props",
+      "kind": "type",
+      "deprecated": false,
+      "aliasTarget": "WidgetProps"
+    },
+    {
+      "path": "Widget.Props.actions",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Props.isLoading",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Stats",
+      "kind": "component",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Stats.Item",
+      "kind": "component",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Stats.Item.Props",
+      "kind": "type",
+      "deprecated": false,
+      "aliasTarget": "StatsItemProps"
+    },
+    {
+      "path": "Widget.Stats.Item.Props.actions",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Stats.Item.Props.color",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Stats.Item.Props.fraction",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Stats.Item.Props.id",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Stats.Item.Props.isStale",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Stats.Item.Props.title",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Stats.Item.Props.tooltip",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Stats.Item.Props.value",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Stats.Props",
+      "kind": "type",
+      "deprecated": false,
+      "aliasTarget": "StatsProps"
+    },
+    {
+      "path": "Widget.Stats.Props.actions",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Stats.Props.children",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Stats.Props.isLoading",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Status",
+      "kind": "component",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Status.Props",
+      "kind": "type",
+      "deprecated": false,
+      "aliasTarget": "StatusProps"
+    },
+    {
+      "path": "Widget.Status.Props.actions",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Status.Props.isLoading",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Status.Props.subtitle",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Status.Props.title",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Text",
+      "kind": "type",
+      "deprecated": false,
+      "aliasTarget": "WidgetText"
+    },
+    {
+      "path": "Widget.Text.color",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Text.value",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Timer",
+      "kind": "component",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Timer.Props",
+      "kind": "type",
+      "deprecated": false,
+      "aliasTarget": "TimerProps"
+    },
+    {
+      "path": "Widget.Timer.Props.actions",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Timer.Props.children",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Timer.Props.color",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Timer.Props.duration",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Timer.Props.endsAt",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Timer.Props.isLoading",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Timer.Props.pausedAt",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Timer.Props.startedAt",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Timer.Props.subtitle",
+      "kind": "property",
+      "deprecated": false
+    },
+    {
+      "path": "Widget.Timer.Props.title",
+      "kind": "property",
+      "deprecated": false
     },
     {
       "path": "WindowManagement",
